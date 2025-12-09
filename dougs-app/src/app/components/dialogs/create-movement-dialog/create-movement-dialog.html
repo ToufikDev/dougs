@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>{{movement ? 'Modifier' : 'Créer'}} un mouvement</h2>
+<mat-dialog-content>
+    <form class="form dark-theme" [formGroup]="form">
+        <table class="full-width" cellspacing="0">
+            <tr>
+                <td>
+                    <mat-form-field class="full-width">
+                        <mat-label>Label</mat-label>
+                        <input matInput formControlName="label">
+                    </mat-form-field>
+                </td>
+                <td>
+                    <mat-form-field class="full-width">
+                        <mat-label>Montant</mat-label>
+                        <input matInput #postalCode maxlength="5" type="number" formControlName="amount">
+                    </mat-form-field>
+                </td>
+            </tr>
+        </table>
+
+        <table class="full-width" cellspacing="0">
+            <tr>
+                <td>
+                    <mat-form-field>
+                        <mat-label>Date</mat-label>
+                        <input matInput [matDatepicker]="picker" formControlName="date">
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                </td>
+                <td>
+                    <mat-form-field>
+                        <mat-label>Heure</mat-label>
+                        <input matInput [matTimepicker]="timePicker" formControlName="time">
+                        <mat-timepicker-toggle matSuffix [for]="timePicker"></mat-timepicker-toggle>
+                        <mat-timepicker #timePicker></mat-timepicker>
+                    </mat-form-field>
+                </td>
+            </tr>
+        </table>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button matButton mat-dialog-close>Annuler</button>
+    <button matButton cdkFocusInitial (click)="confirm()" [disabled]="!form.valid">Confirmer</button>
+</mat-dialog-actions>

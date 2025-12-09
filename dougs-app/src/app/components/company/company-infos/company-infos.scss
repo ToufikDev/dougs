@@ -1,0 +1,74 @@
+@import url("https://fonts.googleapis.com/css?family=Open+Sans");
+@import url("https://fonts.googleapis.com/css?family=Open+Sans:800");
+
+@mixin object($height, $bg) {
+    height: $height;
+    background: $bg;
+}
+
+:host {
+    @include object(200px, #0c1f2c30);
+    flex-basis: calc((100% / 2) - (20px / 2));
+    display: flex;
+    border-radius: 23px;
+    padding: 20px;
+    flex-basis: calc((100% / 2) - (20px / 2));
+    border: 1px solid #a0c6c2;
+    max-height: 200px;
+    overflow: auto;
+
+    .productInfo {
+        color: #fff;
+        font-family: "Open Sans", sans-serif;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        
+        h1 {
+            font-weight: 800;
+            font-size: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-weight: 300;
+            font-size: 20px;
+            letter-spacing: 1.6px;
+            margin-bottom: 30px;
+        }
+
+        .details-header {
+            display: flex;
+
+            .balance,
+            .status {
+                flex-basis: 50%;
+            }
+        }
+
+        .details {
+            display: flex;
+            flex-direction: column;
+
+            .details-content {
+                display: flex;
+                flex-basis: 50%;
+                padding: 5px 0;
+
+                .point {
+                    flex-basis: 50%;
+                    display: flex;
+                    justify-content: space-between;
+                    h3 {
+                        font-weight: 300;
+                        font-size: 16px;
+                    }
+                    .balance {
+                        padding-right: 10px;
+                    }
+                }
+            }
+        }
+    }
+}

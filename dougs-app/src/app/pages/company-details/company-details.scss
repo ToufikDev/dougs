@@ -1,0 +1,85 @@
+table {
+    // background: #0c1f2c30;
+
+    tr {
+        th {
+            background: rgb(23 24 26);
+        }
+    }
+
+    tbody {
+        background: none !important;
+    }
+
+    .secondary {
+        background: #0b0c0f;
+        .details-content {
+            display: flex;
+            justify-content: space-between;
+
+            .point {
+                display: flex;
+                gap: 20px;
+            }
+        }
+    }
+
+    .status {
+        flex-basis: auto;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+
+        button {
+            color: white;
+        }
+    }
+}
+
+.date,
+.balance,
+.status {
+    display: flex;
+    align-items: center;
+}
+
+.body {
+    overflow: auto;
+    height: 100%;
+}
+
+tr:hover {
+    background-color: rgb(35, 40, 105);
+}
+
+@import url("https://fonts.googleapis.com/css?family=Open+Sans");
+@import url("https://fonts.googleapis.com/css?family=Open+Sans:800");
+
+@mixin object($width, $height, $bg) {
+    width: $width;
+    height: $height;
+    background: $bg;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+
+    .header {
+        padding-bottom: 20px;
+        display: flex;
+        gap: 20px;
+
+        .card {
+            @include object(null, null, #0c1f2c30);
+            display: flex;
+            border-radius: 23px;
+            padding: 20px;
+            flex-basis: calc((100% / 2) - (20px / 2));
+            border: 1px solid #a0c6c2;
+        }
+    }
+}

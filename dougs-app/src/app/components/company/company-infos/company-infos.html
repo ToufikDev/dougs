@@ -1,0 +1,33 @@
+<div class="productInfo">
+    <h1>{{company!.name}}</h1>
+    <div class="details-header">
+        <div class="balance">
+            <h4>LAST BALANCES</h4>
+        </div>
+        <div class="status">
+            <h4>STATUS</h4>
+        </div>
+    </div>
+
+    <div class="details">
+        @for (point of company!.balance_points; track point.id) {
+        <div class="details-content">
+            <div class="point">
+                <div class="date">
+                    <h3>{{ point.date | date:'dd/MM/yyyy HH:mm' }}</h3>
+                </div>
+
+                <div class="balance">
+                    <h3>{{point.balance}}₽</h3>
+                </div>
+            </div>
+
+            <div class="status">
+                @for (status of point.status; track status.id) {
+                <div class="chip" [class]="status.code">{{status.code}}</div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</div>

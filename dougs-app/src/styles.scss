@@ -1,0 +1,106 @@
+@use "@angular/material" as mat;
+
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette
+      ),
+      typography: Roboto,
+      density: 0
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100vh;
+  background: #1a1616;
+  padding: 20px;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+}
+
+.status {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  flex-basis: 50%;
+
+  .chip {
+    background-color: #fff;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    height: 20px;
+    padding: 0 10px;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .VALID {
+    background-color: green !important;
+    color: white !important;
+  }
+
+  .DUPLICATE_MOVEMENTS,
+  .BALANCE_MISMATCH,
+  .INCONSISTENT_DATES,
+  .MISSING_MOVEMENTS {
+    background-color: red !important;
+    color: white !important;
+  }
+}
+
+:root {
+  @include mat.table-overrides(
+    (
+      background-color: none,
+    )
+  );
+
+  @include mat.dialog-overrides(
+    (
+      container-color: #1a1616,
+      subhead-color: white
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      filled-container-color: transparent,
+      filled-input-text-color: white,
+      filled-input-text-placeholder-color: white,
+      filled-focus-active-indicator-color: white
+    )
+  );
+
+  @include mat.datepicker-overrides(
+    (
+      calendar-body-label-text-color: white,
+      calendar-date-text-color: white,
+      calendar-container-background-color: black
+    )
+  );
+
+  @include mat.timepicker-overrides(
+    (
+      container-background-color: black
+    )
+  );
+}

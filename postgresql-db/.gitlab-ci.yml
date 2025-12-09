@@ -1,0 +1,19 @@
+stages:
+  - deploy
+  - down
+variables:
+  APP_NAME: ${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}
+  CONTAINER_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+
+before_script:
+  - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+
+deploy:prod:
+  stage: deploy
+  tags:
+    - docker
+  only:
+    - main
+  script: 
+    - echo "building $APP_NAME"
+    - docker stack deploy -c deploy.yml --with-registry-auth database

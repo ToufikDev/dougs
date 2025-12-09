@@ -1,0 +1,10 @@
+<div class="container">
+  @for (company of companies(); track company.id) {
+  <app-company-infos [company]="company!" [routerLink]="['company', company.id]"></app-company-infos>
+  }
+</div>
+
+<div class="actions">
+  <button matButton="filled" (click)="validate()">VERIFIER</button>
+  <button matButton="filled" (click)="reset()">RESET</button>
+</div>

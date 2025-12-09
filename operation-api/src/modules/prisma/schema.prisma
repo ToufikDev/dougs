@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client"
+  output   = "generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id         Int      @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  name String @unique
+
+  balance_points BalancePoint[]
+  movements      Movement[]
+
+  @@map("comapnies")
+}
+
+model BalancePoint {
+  id      Int      @id @default(autoincrement())
+  date    DateTime
+  balance Float
+
+  company    Company? @relation(fields: [company_id], references: [id])
+  company_id Int?
+
+  balance_status BalanceStatus[]
+
+  @@map("balance_points")
+}
+
+model Movement {
+  id     Int      @id @default(autoincrement())
+  date   DateTime
+  label  String
+  amount Float
+
+  provider_name String
+  provider_id   String
+
+  company    Company? @relation(fields: [company_id], references: [id])
+  company_id Int?
+
+  @@map("movements")
+}
+
+model BalanceStatus {
+  id      Int      @id @default(autoincrement())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  code  String?  @default("PENDING")
+  message  String?  @default("Validation requise")
+
+  balance_point    BalancePoint? @relation(fields: [balance_point_id], references: [id])
+  balance_point_id Int?
+
+  @@map("balance_status")
+}
